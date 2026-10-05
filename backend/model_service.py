@@ -70,6 +70,10 @@ class ModelService:
                 detail=f"Invalid property_type '{req.property_type}'. Must be 'flat' or 'house'."
             )
 
+        # Clean and normalize categorical fields to match trained pipeline categories
+        # e.g., 'semi-furnished' or 'Semi-Furnished' -> 'semifurnished'
+        cleaned_furnishing_type = req.furnishing_type.lower().replace("-", "").replace(" ", "")
+
         data = [[
             req.property_type,
             req.sector,
@@ -80,7 +84,7 @@ class ModelService:
             req.built_up_area,
             req.servant_room,
             req.store_room,
-            req.furnishing_type,
+            cleaned_furnishing_type,
             req.luxury_category,
             req.floor_category
         ]]
